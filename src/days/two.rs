@@ -12,7 +12,6 @@ fn color(c: char) -> i32 {
 
 pub fn solution() {
     let program = "vvvvvv";
-
     let mut current_pos: i32 = 0;
     let mut total_distance: i32 = 0;
 
@@ -24,5 +23,5 @@ pub fn solution() {
         current_pos = target_pos;
     }
 
-    println!("distance {}", total_distance);
+    println!("total distance: {}", total_distance);
 }
