@@ -1,25 +1,25 @@
-use std::collections::HashMap;
+use std::{env, process};
+
+mod days;
 
 fn main() {
-    let list: [i32; 22] = [
-        57, 57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76,
-    ];
-    let mut map: HashMap<i32, i32> = HashMap::new();
+    let args: Vec<String> = env::args().collect();
 
-    for k in list.iter() {
-        if !map.contains_key(k) {
-            map.insert(*k, 1);
-        } else {
-            let current_value = map.get(k).unwrap();
-            map.insert(*k, current_value + 1);
-        }
+    if args.len() < 2 {
+        eprintln!("Usage: {} <number>", args[0]);
+        process::exit(1);
     }
 
-    let mut sorted_map: Vec<_> = map.iter().collect();
-    sorted_map.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+    let number: i32 = match args[1].parse() {
+        Ok(num) => num,
+        Err(_) => {
+            eprintln!("Error: '{}' is not a valid number.", args[1]);
+            process::exit(1);
+        }
+    };
 
-    println!("top 3 numbers:");
-    for i in 0..3 {
-        println!("{}: {} time(s)", sorted_map[i].0, sorted_map[i].1);
+    match number {
+        1 => days::one::solve(),
+        _ => println!("{} not made yet!", number),
     }
 }
