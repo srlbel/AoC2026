@@ -19,7 +19,7 @@ fn main() {
     };
 
     match number {
-        1 => days::one::solve(),
+        1 => days::one::solution(),
         _ => println!("{} not made yet!", number),
     }
 }
