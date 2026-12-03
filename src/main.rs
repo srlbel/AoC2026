@@ -19,8 +19,8 @@ fn main() {
     };
 
     let _ = match number {
-        1 => days::one::solution(),
-        2 => days::two::solution(),
+        1 => days::d1::solution(),
+        2 => days::d2::solution(),
         _ => println!("{} not made yet!", number),
     };
 }
