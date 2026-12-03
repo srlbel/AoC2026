@@ -16,9 +16,9 @@ pub fn solution() {
     }
 
     let mut sorted_map: Vec<_> = map.iter().collect();
-    sorted_map.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+    sorted_map.sort_by(|a, b| b.1.cmp(a.1));
 
-    println!("top 3 numbers:");
+    println!("top 3 numbers: \n");
     for i in 0..3 {
         println!("{}: {} time(s)", sorted_map[i].0, sorted_map[i].1);
     }
